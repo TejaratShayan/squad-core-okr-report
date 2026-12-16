@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Squad (اسکواد هسته) — Paeez 1405 Executive Report</title>
+  <style>
+    :root {
+      --bg: #f3f6fc;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #f1f5f9;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.10);
+      --teal: #0d9488;
+      --teal-soft: rgba(13, 148, 136, 0.10);
+      --indigo: #4f46e5;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.11);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.11);
+      --purple: #7c3aed;
+      --pink: #db2777;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-3: #0f172a;
+      --ink: #f8fafc;
+      --ink-2: #cbd5e1;
+      --muted: #94a3b8;
+      --line: #273449;
+      --primary: #60a5fa;
+      --primary-2: #3b82f6;
+      --primary-soft: rgba(96, 165, 250, 0.14);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --purple: #a78bfa;
+      --pink: #f472b6;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+      --nav-bg: rgba(17, 24, 39, 0.88);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Vazirmatn", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      transition: background 0.2s, color 0.2s;
+    }
+    .rtl {
+      direction: rtl;
+      unicode-bidi: embed;
+      font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+    }
+    code {
+      background: var(--surface-3);
+      border: 1px solid var(--line);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--ink-2);
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Sticky Top Navbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      background: var(--surface);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 72px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0f766e 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 30px 34px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 14.5px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .hero-ring {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 14px 20px;
+      text-align: center;
+      min-width: 165px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--teal));
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Sections & Cards */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    .section h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    .section-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Charts */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .chart-card h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; }
+    .chart-note { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+    svg.chart { width: 100%; height: auto; display: block; }
+    svg.chart text { fill: var(--ink-2); }
+    svg.chart .axis-text { fill: var(--muted); font-size: 11px; }
+    svg.chart .grid-line { stroke: var(--line); }
+    .svg-bar { transition: opacity 0.15s; cursor: pointer; }
+    .svg-bar:hover { opacity: 0.82; }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn.active, .pill-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Member Spotlight Cards */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(370px, 1fr));
+      gap: 16px;
+    }
+    .member-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .member-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .avatar-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .member-name { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .member-role { font-size: 12.5px; color: var(--muted); }
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .mini-stat-val { font-size: 15px; font-weight: 750; color: var(--ink); }
+    .mini-stat-lbl { font-size: 11px; color: var(--muted); }
+    .member-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.8px;
+      color: var(--ink-2);
+    }
+    .member-card li { margin-bottom: 5px; }
+
+    /* Badges / Pills */
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-green { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    tr:hover td { background: var(--surface-2); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 650; }
+
+    /* Jira Detail Cards */
+    .jira-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .jira-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .jira-box h4 { margin: 0 0 8px; font-size: 14.5px; color: var(--ink); }
+    .progress-bar-bg {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+      margin: 6px 0 10px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #059669, #10b981);
+    }
+
+    /* OKR Accordion Trees */
+    .okr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+    }
+    .okr-tree {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--surface-2);
+    }
+    .okr-unit {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      direction: rtl;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+    .okr-ind {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-right: 4px solid var(--emerald);
+      border-radius: 10px;
+      padding: 11px 14px;
+      direction: rtl;
+      text-align: right;
+      margin-top: 8px;
+    }
+    .okr-title-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .okr-title { font-weight: 700; font-size: 13.5px; color: var(--ink); }
+    .okr-meta { font-size: 11.8px; color: var(--muted); margin-top: 4px; }
+    details.kr-list { margin-top: 8px; }
+    details.kr-list summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      user-select: none;
+    }
+    details.kr-list ul {
+      margin: 8px 0 2px;
+      padding-right: 18px;
+      padding-left: 0;
+      font-size: 12.2px;
+      color: var(--ink-2);
+    }
+    details.kr-list li { margin-bottom: 5px; }
+
+    /* Tooltip */
+    #tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.4;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      opacity: 0;
+      transition: opacity 0.12s;
+      z-index: 99;
+      max-width: 280px;
+    }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .chart-grid, .okr-grid, .member-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .filter-bar, .nav-actions { display: none !important; }
+      body { background: #ffffff; }
+      .section, .chart-card, .kpi-card, .okr-tree, .member-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="tooltip"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-dot"></span> Core Squad (<span class="rtl">اسکواد هسته</span>) &middot; Paeez 1405</div>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#charts">Charts</a>
+        <a href="#members">Team Profiles (7)</a>
+        <a href="#gitlab">GitLab (16 Repos)</a>
+        <a href="#jira">Jira (1,825)</a>
+        <a href="#okr">Synup OKRs (17)</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" onclick="toggleAllKRs(true)">Expand KRs</button>
+        <button class="btn" onclick="toggleAllKRs(false)">Collapse KRs</button>
+        <button class="btn" onclick="toggleTheme()">Theme</button>
+        <button class="btn" onclick="window.print()">Print / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="overview" class="hero">
+      <div>
+        <h1>Core Squad (<span class="rtl">اسکواد هسته</span>) — Paeez 1405 Performance Report</h1>
+        <p class="hero-sub">Comprehensive GitLab Engineering, Jira Service Desk &amp; Engineering Operations, and Verified Synup OKR Delivery &middot; <span class="rtl">۱ مهر – ۲۴ آذر ۱۴۰۵</span> (2026-09-23 to 2026-12-15)</p>
+        <div class="badge-row">
+          <span class="badge">Org Unit: اسکواد هسته (5-1)</span>
+          <span class="badge">Tech Lead: امین علیزاده</span>
+          <span class="badge">7 / 7 Team Members</span>
+          <span class="badge">16 Active GitLab Repos (6 Tracks)</span>
+          <span class="badge">1,825 Jira Issues (SD + SP)</span>
+          <span class="badge">Period: سال ۱۴۰۵ &middot; همه همکاران</span>
+        </div>
+      </div>
+      <div class="hero-ring">
+        <svg width="104" height="104" viewBox="0 0 104 104">
+          <circle cx="52" cy="52" r="42" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="9" />
+          <circle cx="52" cy="52" r="42" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" transform="rotate(-90 52 52)" />
+          <text x="52" y="50" text-anchor="middle" fill="#ffffff" font-size="21" font-weight="800">100%</text>
+          <text x="52" y="67" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="11" font-weight="600">17 / 17 OKRs</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Headline KPIs -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Active GitLab Repos</div>
+        <div class="kpi-value">16 <span style="font-size:15px;color:var(--muted);font-weight:500;">/ 52</span></div>
+        <div class="kpi-sub">6 product tracks (30 inactive pre-Sep 23; 6 non-squad repos)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">scf-all Commits</div>
+        <div class="kpi-value">1,088</div>
+        <div class="kpi-sub">6 Core Squad devs in primary servicing monorepo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Platform &amp; Product Commits</div>
+        <div class="kpi-value">~1,430+</div>
+        <div class="kpi-sub">SCF Core (~800+ unique), Eco-Trade (474), EcoTrust (82), Orbiter (63), Kudora (11)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Jira Paeez Issues</div>
+        <div class="kpi-value">1,825</div>
+        <div class="kpi-sub">791 Board 46 (<code>SD</code>) + 1,034 Engineering (<code>SP</code>)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Jira Completion Rate</div>
+        <div class="kpi-value">88.5%</div>
+        <div class="kpi-sub"><strong>1,615 Done/Closed</strong> across Behzad, Mohammad &amp; AmirMahmood</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Synup OKR Alignment</div>
+        <div class="kpi-value">7 / 10</div>
+        <div class="kpi-sub">7 Unit (<span class="rtl">واحد</span>) + 10 Individual (<span class="rtl">فردی</span>), all <span class="rtl">۱۰۰٪ در مسیر</span></div>
+      </div>
+    </section>
+
+    <!-- 6 Visual Charts -->
+    <section id="charts" class="chart-grid">
+      <!-- Chart 1: GitLab Commits by Member -->
+      <div class="chart-card">
+        <h3>1. GitLab Commits by Core Squad Member</h3>
+        <p class="chart-note">Hover bars for per-repo commit details. Amin's count (~1,000+) deduplicates subtree split history across <code>core-*</code>.</p>
+        <svg class="chart" viewBox="0 0 560 275" xmlns="http://www.w3.org/2000/svg">
+          <g font-family="sans-serif" font-size="12">
+            <line x1="150" y1="12" x2="150" y2="240" class="grid-line" />
+            <line x1="238" y1="12" x2="238" y2="240" class="grid-line" stroke-dasharray="3,3" />
+            <line x1="326" y1="12" x2="326" y2="240" class="grid-line" stroke-dasharray="3,3" />
+            <line x1="414" y1="12" x2="414" y2="240" class="grid-line" stroke-dasharray="3,3" />
+            <line x1="502" y1="12" x2="502" y2="240" class="grid-line" stroke-dasharray="3,3" />
+            <text x="150" y="259" text-anchor="middle" class="axis-text">0</text>
+            <text x="238" y="259" text-anchor="middle" class="axis-text">250</text>
+            <text x="326" y="259" text-anchor="middle" class="axis-text">500</text>
+            <text x="414" y="259" text-anchor="middle" class="axis-text">750</text>
+            <text x="502" y="259" text-anchor="middle" class="axis-text">1,000</text>
+            <!-- scale: 1000 = 352px (0.352 px/commit) -->
+            <text x="142" y="34" text-anchor="end" font-weight="600">Amin Alizadeh</text>
+            <rect class="svg-bar" x="150" y="19" width="352" height="21" rx="5" fill="#2563eb" data-tip="Amin Alizadeh: ~1,000+ unique commits (SCF Core/eBoE 9 repos, scf-all 143, Orbiter 63, Kudora 11, EcoTrust 7)" />
+            <text x="508" y="34" font-weight="700">~1,000+</text>
+
+            <text x="142" y="66" text-anchor="end" font-weight="600">Hossein Mohammadi</text>
+            <rect class="svg-bar" x="150" y="51" width="251.0" height="21" rx="5" fill="#0d9488" data-tip="Hossein Mohammadi: 713 commits (ecotrade 292, ecotrade-web 168, scf-all 253)" />
+            <text x="407" y="66" font-weight="700">713</text>
+
+            <text x="142" y="98" text-anchor="end" font-weight="600">Kiarash M.G.</text>
+            <rect class="svg-bar" x="150" y="83" width="132.4" height="21" rx="5" fill="#4f46e5" data-tip="Kiarash M.G.: 376 commits (scf-all 362, ecotrade 13, ecotrade-web 1)" />
+            <text x="288" y="98" font-weight="700">376</text>
+
+            <text x="142" y="130" text-anchor="end" font-weight="600">Sajjad Servatjoo</text>
+            <rect class="svg-bar" x="150" y="115" width="92.9" height="21" rx="5" fill="#0284c7" data-tip="Sajjad Servatjoo: 264 commits (scf-all 189, ecotrust/evaluation 75)" />
+            <text x="249" y="130" font-weight="700">264</text>
+
+            <text x="142" y="162" text-anchor="end" font-weight="600">Behzad Shafiei</text>
+            <rect class="svg-bar" x="150" y="147" width="28.9" height="21" rx="5" fill="#d97706" data-tip="Behzad Shafiei: 82 Git commits in scf-all (+ 1,085 Jira Operations issues)" />
+            <text x="185" y="162" font-weight="700">82 (+1,085 Jira)</text>
+
+            <text x="142" y="194" text-anchor="end" font-weight="600">AmirMahmood K.</text>
+            <rect class="svg-bar" x="150" y="179" width="20.8" height="21" rx="5" fill="#7c3aed" data-tip="AmirMahmood Kangarloo: 59 Git commits in scf-all (+ 258 Jira issues)" />
+            <text x="177" y="194" font-weight="700">59 (+258 Jira)</text>
+
+            <text x="142" y="226" text-anchor="end" font-weight="600">Mohammad Mirzaei</text>
+            <rect class="svg-bar" x="150" y="211" width="3" height="21" rx="2" fill="#94a3b8" data-tip="Mohammad Mirzaei: 0 Git commits; Technical Support Specialist with 482 Jira issues" />
+            <text x="159" y="226" font-weight="700">0 (482 Jira)</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Chart 2: Product Track Share Donut + Breakdown -->
+      <div class="chart-card">
+        <h3>2. Engineering Commits by Product Track (~2,518 Unique)</h3>
+        <p class="chart-note">Distribution across the 6 active Core Squad tracks (16 GitLab repositories).</p>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;">
+          <svg width="230" height="230" viewBox="0 0 230 230" class="chart" style="max-width:230px;">
+            <!-- circumference r=80: 502.65
+                 scf-all: 1088/2518 = 43.2% -> 217.1
+                 SCF Core: 800/2518 = 31.8% -> 159.7
+                 Eco-Trade: 474/2518 = 18.8% -> 94.6
+                 EcoTrust: 82/2518 = 3.3% -> 16.4
+                 Orbiter: 63/2518 = 2.5% -> 12.6
+                 Kudora: 11/2518 = 0.4% -> 2.2 -->
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#1d4ed8" stroke-width="32" stroke-dasharray="217.1 502.65" stroke-dashoffset="0" transform="rotate(-90 115 115)" data-tip="scf-all: 1,088 commits (43.2%)" />
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#2563eb" stroke-width="32" stroke-dasharray="159.7 502.65" stroke-dashoffset="-217.1" transform="rotate(-90 115 115)" data-tip="SCF Core &amp; eBoE (9 repos): ~800+ unique commits (31.8%)" />
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#0d9488" stroke-width="32" stroke-dasharray="94.6 502.65" stroke-dashoffset="-376.8" transform="rotate(-90 115 115)" data-tip="Eco-Trade (2 repos): 474 commits (18.8%)" />
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#0284c7" stroke-width="32" stroke-dasharray="16.4 502.65" stroke-dashoffset="-471.4" transform="rotate(-90 115 115)" data-tip="EcoTrust Evaluation: 82 commits (3.3%)" />
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#4f46e5" stroke-width="32" stroke-dasharray="12.6 502.65" stroke-dashoffset="-487.8" transform="rotate(-90 115 115)" data-tip="Orbiter Gateway (2 repos): 63 commits (2.5%)" />
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#7c3aed" stroke-width="32" stroke-dasharray="2.3 502.65" stroke-dashoffset="-500.4" transform="rotate(-90 115 115)" data-tip="Kudora Platform: 11 commits (0.4%)" />
+            <text x="115" y="111" text-anchor="middle" font-size="22" font-weight="800">~2,518</text>
+            <text x="115" y="130" text-anchor="middle" font-size="11.5" class="axis-text">Unique Commits</text>
+          </svg>
+          <div style="font-size:12.5px;display:grid;gap:7px;min-width:220px;">
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#1d4ed8;margin-right:7px;"></span><strong>scf-all:</strong> 1,088 (43.2%)</div>
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2563eb;margin-right:7px;"></span><strong>SCF Core &amp; eBoE:</strong> ~800+ (31.8%)</div>
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#0d9488;margin-right:7px;"></span><strong>Eco-Trade:</strong> 474 (18.8%)</div>
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#0284c7;margin-right:7px;"></span><strong>EcoTrust:</strong> 82 (3.3%)</div>
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#4f46e5;margin-right:7px;"></span><strong>Orbiter Gateway:</strong> 63 (2.5%)</div>
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#7c3aed;margin-right:7px;"></span><strong>Kudora Platform:</strong> 11 (0.4%)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart 3: Jira Status Breakdown (Stacked) -->
+      <div class="chart-card">
+        <h3>3. Jira Operations &amp; Support: Resolution Pipeline</h3>
+        <p class="chart-note">Total Paeez issues (<code>SD</code> + <code>SP</code>) broken down by Done/Closed, In Progress/QC, and To Do/Pending.</p>
+        <svg class="chart" viewBox="0 0 560 270" xmlns="http://www.w3.org/2000/svg">
+          <g font-family="sans-serif" font-size="11.5">
+            <rect x="85" y="6" width="12" height="12" rx="2" fill="#059669" />
+            <text x="102" y="16" font-weight="600">Done / Closed (1,615)</text>
+            <rect x="245" y="6" width="12" height="12" rx="2" fill="#2563eb" />
+            <text x="262" y="16" font-weight="600">In Progress / QC (129)</text>
+            <rect x="405" y="6" width="12" height="12" rx="2" fill="#f59e0b" />
+            <text x="422" y="16" font-weight="600">To Do / Pending (81)</text>
+
+            <line x1="65" y1="228" x2="520" y2="228" class="grid-line" />
+            <line x1="65" y1="183" x2="520" y2="183" class="grid-line" stroke-dasharray="3,3" />
+            <line x1="65" y1="138" x2="520" y2="138" class="grid-line" stroke-dasharray="3,3" />
+            <line x1="65" y1="93" x2="520" y2="93" class="grid-line" stroke-dasharray="3,3" />
+            <line x1="65" y1="48" x2="520" y2="48" class="grid-line" stroke-dasharray="3,3" />
+            <text x="57" y="232" text-anchor="end" class="axis-text">0</text>
+            <text x="57" y="187" text-anchor="end" class="axis-text">300</text>
+            <text x="57" y="142" text-anchor="end" class="axis-text">600</text>
+            <text x="57" y="97" text-anchor="end" class="axis-text">900</text>
+            <text x="57" y="52" text-anchor="end" class="axis-text">1,200</text>
+
+            <!-- scale 1200 = 180px (0.15 px/issue), base y=228 -->
+            <!-- Behzad: Done 1007 (151.05), InProg 44 (6.6), ToDo 34 (5.1) -> total 1085 (162.75) -->
+            <rect class="svg-bar" x="115" y="76.95" width="76" height="151.05" rx="3" fill="#059669" data-tip="Behzad Done/Closed: 1,007 (92.8%)" />
+            <rect class="svg-bar" x="115" y="70.35" width="76" height="6.6" fill="#2563eb" data-tip="Behzad In Progress / QC: 44" />
+            <rect class="svg-bar" x="115" y="65.25" width="76" height="5.1" rx="2" fill="#f59e0b" data-tip="Behzad To Do / Pending: 34" />
+            <text x="153" y="58" text-anchor="middle" font-weight="700">1,085 (92.8% done)</text>
+            <text x="153" y="248" text-anchor="middle" font-weight="700">Behzad Shafiei</text>
+
+            <!-- Mohammad: Done 413 (61.95), InProg 64 (9.6), ToDo 5 (0.75) -> total 482 (72.3) -->
+            <rect class="svg-bar" x="255" y="166.05" width="76" height="61.95" rx="3" fill="#059669" data-tip="Mohammad Done/Closed: 413 (85.7%)" />
+            <rect class="svg-bar" x="255" y="156.45" width="76" height="9.6" fill="#2563eb" data-tip="Mohammad In Progress / QC: 64" />
+            <rect class="svg-bar" x="255" y="155.7" width="76" height="0.75" fill="#f59e0b" data-tip="Mohammad Pending: 5" />
+            <text x="293" y="148" text-anchor="middle" font-weight="700">482 (85.7% done)</text>
+            <text x="293" y="248" text-anchor="middle" font-weight="700">Mohammad Mirzaei</text>
+
+            <!-- AmirMahmood: Done 195 (29.25), InProg 21 (3.15), ToDo 42 (6.3) -> total 258 (38.7) -->
+            <rect class="svg-bar" x="395" y="198.75" width="76" height="29.25" rx="3" fill="#059669" data-tip="AmirMahmood Done/Closed: 195 (75.6%)" />
+            <rect class="svg-bar" x="395" y="195.6" width="76" height="3.15" fill="#2563eb" data-tip="AmirMahmood In Progress / Code Review / QC: 21" />
+            <rect class="svg-bar" x="395" y="189.3" width="76" height="6.3" rx="2" fill="#f59e0b" data-tip="AmirMahmood To Do / Req Sub: 42" />
+            <text x="433" y="182" text-anchor="middle" font-weight="700">258 (75.6% done)</text>
+            <text x="433" y="248" text-anchor="middle" font-weight="700">AmirMahmood K.</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Chart 4: Jira Issue Types Donut -->
+      <div class="chart-card">
+        <h3>4. Jira Issue Type Mix (1,825 Issues)</h3>
+        <p class="chart-note">Combined issue types across Behzad (1,085), Mohammad (482), and AmirMahmood (258).</p>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;">
+          <svg width="230" height="230" viewBox="0 0 230 230" class="chart" style="max-width:230px;">
+            <!-- r=80, c=502.65
+                 Task: 1019/1825 = 55.84% -> 280.66
+                 Incident: 562/1825 = 30.79% -> 154.79
+                 Bug: 193/1825 = 10.58% -> 53.16
+                 Sub-task: 34/1825 = 1.86% -> 9.36
+                 Story: 17/1825 = 0.93% -> 4.68 -->
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#2563eb" stroke-width="32" stroke-dasharray="280.66 502.65" stroke-dashoffset="0" transform="rotate(-90 115 115)" data-tip="Task: 1,019 (55.8%) — Behzad 729, AmirMahmood 177, Mohammad 113" />
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#d97706" stroke-width="32" stroke-dasharray="154.79 502.65" stroke-dashoffset="-280.66" transform="rotate(-90 115 115)" data-tip="Incident: 562 (30.8%) — Mohammad 278, Behzad 267, AmirMahmood 17" />
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#db2777" stroke-width="32" stroke-dasharray="53.16 502.65" stroke-dashoffset="-435.45" transform="rotate(-90 115 115)" data-tip="Bug: 193 (10.6%) — Mohammad 88, Behzad 76, AmirMahmood 29" />
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#7c3aed" stroke-width="32" stroke-dasharray="9.36 502.65" stroke-dashoffset="-488.61" transform="rotate(-90 115 115)" data-tip="Sub-task: 34 (1.9%) — AmirMahmood 33, Behzad 1" />
+            <circle class="svg-bar" cx="115" cy="115" r="80" fill="none" stroke="#059669" stroke-width="32" stroke-dasharray="4.68 502.65" stroke-dashoffset="-497.97" transform="rotate(-90 115 115)" data-tip="Story: 17 (0.9%) — Behzad 12, Mohammad 3, AmirMahmood 2" />
+            <text x="115" y="111" text-anchor="middle" font-size="22" font-weight="800">1,825</text>
+            <text x="115" y="130" text-anchor="middle" font-size="11.5" class="axis-text">Jira Issues</text>
+          </svg>
+          <div style="font-size:12.5px;display:grid;gap:8px;min-width:230px;">
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2563eb;margin-right:7px;"></span><strong>Task:</strong> 1,019 (55.8%)</div>
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#d97706;margin-right:7px;"></span><strong>Incident:</strong> 562 (30.8%)</div>
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#db2777;margin-right:7px;"></span><strong>Bug:</strong> 193 (10.6%)</div>
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#7c3aed;margin-right:7px;"></span><strong>Sub-task:</strong> 34 (1.9%)</div>
+            <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#059669;margin-right:7px;"></span><strong>Story:</strong> 17 (0.9%)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart 5: Jira Themes Stacked by Person -->
+      <div class="chart-card" style="grid-column: 1 / -1;">
+        <h3>5. Jira Operational Themes Stacked by Contributor (1,825 Issues)</h3>
+        <p class="chart-note">Hover each bar segment to see exact ticket volume by Behzad (<span style="color:#2563eb;font-weight:700;">Blue</span>), Mohammad (<span style="color:#0d9488;font-weight:700;">Teal</span>), and AmirMahmood (<span style="color:#7c3aed;font-weight:700;">Purple</span>).</p>
+        <svg class="chart" viewBox="0 0 980 285" xmlns="http://www.w3.org/2000/svg">
+          <g font-family="sans-serif" font-size="12">
+            <rect x="260" y="6" width="12" height="12" rx="2" fill="#2563eb" /><text x="278" y="16" font-weight="600">Behzad Shafiei (1,085)</text>
+            <rect x="440" y="6" width="12" height="12" rx="2" fill="#0d9488" /><text x="458" y="16" font-weight="600">Mohammad Mirzaei (482)</text>
+            <rect x="640" y="6" width="12" height="12" rx="2" fill="#7c3aed" /><text x="658" y="16" font-weight="600">AmirMahmood Kangarloo (258)</text>
+
+            <!-- scale max 500 = 640px (1.28 px/issue), x start 255 -->
+            <!-- 1. Settlements: 355 + 74 + 52 = 481 -->
+            <text x="245" y="45" text-anchor="end" font-weight="600">Settlements / Debtors / Discounting</text>
+            <rect class="svg-bar" x="255" y="32" width="454.4" height="18" rx="2" fill="#2563eb" data-tip="Settlements/Debtors — Behzad: 355" />
+            <rect class="svg-bar" x="709.4" y="32" width="94.7" height="18" fill="#0d9488" data-tip="Settlements/Debtors — Mohammad: 74" />
+            <rect class="svg-bar" x="804.1" y="32" width="66.6" height="18" rx="2" fill="#7c3aed" data-tip="Settlements/Debtors — AmirMahmood: 52" />
+            <text x="878" y="45" font-weight="700">481</text>
+
+            <!-- 2. Registration/Enactments: 180 + 101 + 48 = 329 -->
+            <text x="245" y="72" text-anchor="end" font-weight="600">Registration / Enactments / Credit</text>
+            <rect class="svg-bar" x="255" y="59" width="230.4" height="18" rx="2" fill="#2563eb" data-tip="Registration/Enactments — Behzad: 180" />
+            <rect class="svg-bar" x="485.4" y="59" width="129.3" height="18" fill="#0d9488" data-tip="Registration/Enactments — Mohammad: 101" />
+            <rect class="svg-bar" x="614.7" y="59" width="61.4" height="18" rx="2" fill="#7c3aed" data-tip="Registration/Enactments — AmirMahmood: 48" />
+            <text x="683" y="72" font-weight="700">329</text>
+
+            <!-- 3. Other Op & SP Tasks: 149 + 86 + 59 = 294 -->
+            <text x="245" y="99" text-anchor="end" font-weight="600">Other Op &amp; Backend SP Tasks</text>
+            <rect class="svg-bar" x="255" y="86" width="190.7" height="18" rx="2" fill="#2563eb" data-tip="Other Tasks — Behzad: 149" />
+            <rect class="svg-bar" x="445.7" y="86" width="110.1" height="18" fill="#0d9488" data-tip="Other Tasks — Mohammad: 86" />
+            <rect class="svg-bar" x="555.8" y="86" width="75.5" height="18" rx="2" fill="#7c3aed" data-tip="Backend SP Sub-tasks — AmirMahmood: 59" />
+            <text x="638" y="99" font-weight="700">294</text>
+
+            <!-- 4. Amount / Due Date / Letters: 148 + 25 + 38 = 211 -->
+            <text x="245" y="126" text-anchor="end" font-weight="600">Amount / Due-Date / Admin Letters</text>
+            <rect class="svg-bar" x="255" y="113" width="189.4" height="18" rx="2" fill="#2563eb" data-tip="Amount/Letters — Behzad: 148" />
+            <rect class="svg-bar" x="444.4" y="113" width="32.0" height="18" fill="#0d9488" data-tip="Amount/Letters — Mohammad: 25" />
+            <rect class="svg-bar" x="476.4" y="113" width="48.6" height="18" rx="2" fill="#7c3aed" data-tip="Amount/Letters — AmirMahmood: 38" />
+            <text x="532" y="126" font-weight="700">211</text>
+
+            <!-- 5. Op Errors / SEPAM / BRT: 102 + 82 + 24 = 208 -->
+            <text x="245" y="153" text-anchor="end" font-weight="600">Op Errors / SEPAM / BRT</text>
+            <rect class="svg-bar" x="255" y="140" width="130.6" height="18" rx="2" fill="#2563eb" data-tip="Op Errors — Behzad: 102" />
+            <rect class="svg-bar" x="385.6" y="140" width="105.0" height="18" fill="#0d9488" data-tip="Op Errors / SEPAM / BRT — Mohammad: 82" />
+            <rect class="svg-bar" x="490.6" y="140" width="30.7" height="18" rx="2" fill="#7c3aed" data-tip="Op Errors — AmirMahmood: 24" />
+            <text x="528" y="153" font-weight="700">208</text>
+
+            <!-- 6. eBoE: 37 + 64 + 6 = 107 -->
+            <text x="245" y="180" text-anchor="end" font-weight="600">eBoE (Baraat) Errors &amp; Requests</text>
+            <rect class="svg-bar" x="255" y="167" width="47.4" height="18" rx="2" fill="#2563eb" data-tip="eBoE — Behzad: 37" />
+            <rect class="svg-bar" x="302.4" y="167" width="81.9" height="18" fill="#0d9488" data-tip="eBoE — Mohammad: 64" />
+            <rect class="svg-bar" x="384.3" y="167" width="7.7" height="18" rx="2" fill="#7c3aed" data-tip="eBoE — AmirMahmood: 6" />
+            <text x="399" y="180" font-weight="700">107</text>
+
+            <!-- 7. Cancellations: 63 + 8 + 15 = 86 -->
+            <text x="245" y="207" text-anchor="end" font-weight="600">Cancellations (Revoke / BOP)</text>
+            <rect class="svg-bar" x="255" y="194" width="80.6" height="18" rx="2" fill="#2563eb" data-tip="Cancellations — Behzad: 63" />
+            <rect class="svg-bar" x="335.6" y="194" width="10.2" height="18" fill="#0d9488" data-tip="Cancellations — Mohammad: 8" />
+            <rect class="svg-bar" x="345.8" y="194" width="19.2" height="18" rx="2" fill="#7c3aed" data-tip="Cancellations — AmirMahmood: 15" />
+            <text x="372" y="207" font-weight="700">86</text>
+
+            <!-- 8. Invoices / Moadian / Logs: 32 + 21 + 9 = 62 -->
+            <text x="245" y="234" text-anchor="end" font-weight="600">Invoices / Moadian / Logs</text>
+            <rect class="svg-bar" x="255" y="221" width="41.0" height="18" rx="2" fill="#2563eb" data-tip="Invoices/Moadian — Behzad: 32" />
+            <rect class="svg-bar" x="296.0" y="221" width="26.9" height="18" fill="#0d9488" data-tip="Invoices/Moadian — Mohammad: 21" />
+            <rect class="svg-bar" x="322.9" y="221" width="11.5" height="18" rx="2" fill="#7c3aed" data-tip="Invoices/Moadian — AmirMahmood: 9" />
+            <text x="341" y="234" font-weight="700">62</text>
+
+            <!-- 9. Signing / Auth: 19 + 21 + 7 = 47 -->
+            <text x="245" y="261" text-anchor="end" font-weight="600">Digital Signature / Auth</text>
+            <rect class="svg-bar" x="255" y="248" width="24.3" height="18" rx="2" fill="#2563eb" data-tip="Signing/Auth — Behzad: 19" />
+            <rect class="svg-bar" x="279.3" y="248" width="26.9" height="18" fill="#0d9488" data-tip="Signing/Auth — Mohammad: 21" />
+            <rect class="svg-bar" x="306.2" y="248" width="9.0" height="18" rx="2" fill="#7c3aed" data-tip="Signing/Auth — AmirMahmood: 7" />
+            <text x="322" y="261" font-weight="700">47</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 7 Team Member Spotlight Cards -->
+    <section id="members" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Team Spotlight Profiles (<span class="rtl">اعضای اسکواد هسته — ۷ نفر</span>)</h2>
+          <p class="section-desc">Individual technical &amp; operational deliverables across GitLab, Jira, and Synup OKRs.</p>
+        </div>
+        <div class="filter-bar" id="member-filters">
+          <button class="pill-btn active" onclick="filterMembers('all', this)">All (7)</button>
+          <button class="pill-btn" onclick="filterMembers('eng', this)">Pure Engineering (4)</button>
+          <button class="pill-btn" onclick="filterMembers('ops', this)">Operations &amp; Hybrid (3)</button>
+        </div>
+      </div>
+
+      <div class="member-grid">
+        <!-- Amin -->
+        <div class="member-card" data-cat="eng">
+          <div class="member-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#1d4ed8,#2563eb);">AA</div>
+              <div>
+                <div class="member-name rtl">امین علیزاده</div>
+                <div class="member-role rtl">لید فنی اسکواد هسته</div>
+              </div>
+            </div>
+            <span class="pill pill-green">100% OKRs</span>
+          </div>
+          <div class="stat-strip">
+            <div class="mini-stat"><div class="mini-stat-val">13</div><div class="mini-stat-lbl">Active Repos</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">~1,000+</div><div class="mini-stat-lbl">Unique Commits</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">3 Ind / 6 Unit</div><div class="mini-stat-lbl">Synup OKRs</div></div>
+          </div>
+          <ul>
+            <li><strong>SCF Core &amp; eBoE (9 repos):</strong> Built <code>core-engine</code> (761 commits, <code>v0.1.0</code>–<code>v0.11.0</code>), <code>core-eboe</code> (&gt;100 commits, E0–E7, HMAC webhooks), 4 split binaries (<code>api</code>, <code>reconciler</code>, <code>scheduler</code>, <code>web</code>), mock &amp; 8-scenario E2E client.</li>
+            <li><strong><code>scf-all</code> (143 commits):</strong> Release promotions (`beta`&rarr;`develop`&rarr;`staging`&rarr;`prod`), audit migration fixes (<code>!8705</code>, <code>!8706</code>, <code>!8748</code>), GraphQL &amp; logger hardening (<code>!8780</code>–<code>!8812</code>), hotfixes (<code>!9185</code>, <code>!9188</code>).</li>
+            <li><strong>Orbiter (63) &amp; Kudora (11):</strong> <code>oauth2_form</code>, Vault layout, <code>orbadmin</code> Keycloak accounts, new console UI; Jalali rollover &amp; anti-collusion/survey features in Kudora.</li>
+          </ul>
+        </div>
+
+        <!-- Hossein -->
+        <div class="member-card" data-cat="eng">
+          <div class="member-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#0f766e,#0d9488);">HM</div>
+              <div>
+                <div class="member-name rtl">حسین محمدی</div>
+                <div class="member-role rtl">برنامه نویس بک اند</div>
+              </div>
+            </div>
+            <span class="pill pill-green">100% OKRs</span>
+          </div>
+          <div class="stat-strip">
+            <div class="mini-stat"><div class="mini-stat-val">3</div><div class="mini-stat-lbl">Active Repos</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">713</div><div class="mini-stat-lbl">Total Commits</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">1 Ind (3 KR)</div><div class="mini-stat-lbl">Synup OKRs</div></div>
+          </div>
+          <ul>
+            <li><strong><code>ecotrade</code> Backend (292 commits):</strong> Pure-SQL DB + audit hash chain + outbox, Keycloak SSO, multi-org RLS, TATA OAuth2/SMS, Dastine PAdES signing, B2B marketplace (migrations 024–099), Ecotam &amp; Sandogh ledger (<code>!19</code>).</li>
+            <li><strong><code>ecotrade-web</code> Frontend (168 commits):</strong> Next.js 15 / React 19 PWA, BFF OIDC/PKCE &amp; nonce CSP, <code>Rial</code> BigInt math, operator console, hardware token signing, Sandogh &amp; eBoE flows (<code>!3</code>–<code>!6</code>).</li>
+            <li><strong><code>scf-all</code> (253 commits):</strong> Parallel core servicing development &amp; merges (`arasan` + <code>h.mohammadi@</code>).</li>
+          </ul>
+        </div>
+
+        <!-- Kiarash -->
+        <div class="member-card" data-cat="eng">
+          <div class="member-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#4338ca,#4f46e5);">KM</div>
+              <div>
+                <div class="member-name rtl">کیارش ملاغلام شاهرودی</div>
+                <div class="member-role rtl">برنامه نویس بک اند</div>
+              </div>
+            </div>
+            <span class="pill pill-green">100% OKRs</span>
+          </div>
+          <div class="stat-strip">
+            <div class="mini-stat"><div class="mini-stat-val">3</div><div class="mini-stat-lbl">Active Repos</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">376</div><div class="mini-stat-lbl">Total Commits</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">1 Ind (3 KR)</div><div class="mini-stat-lbl">Synup OKRs</div></div>
+          </div>
+          <ul>
+            <li><strong><code>scf-all</code> Core Finance (362 commits):</strong> <code>multiAccountPayDebt</code>, <code>payFromDebtor</code> dual balance, partial settlement, Bestankaran reimplementation, enactment limits/collateral, bulk bill commission, SAMAT/Negarestan retries.</li>
+            <li><strong>Scale, Security &amp; OTel:</strong> BullMQ upgrade &amp; DLQ consumers, Redis Lua locks, OpenTelemetry + Fluent + SigNoz request logging, <code>adminBillOfPaymentList</code> IDOR &amp; CEO checks.</li>
+            <li><strong>Eco-Trade (14 commits):</strong> Eco-Trade credit module in <code>scf-all</code>; SSO enhancement (<code>!2</code>) &amp; OTLP logging in <code>ecotrade</code>.</li>
+          </ul>
+        </div>
+
+        <!-- Sajjad -->
+        <div class="member-card" data-cat="eng">
+          <div class="member-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#0369a1,#0284c7);">SS</div>
+              <div>
+                <div class="member-name rtl">سجاد ثروت جو</div>
+                <div class="member-role rtl">برنامه نویس ارشد بک اند</div>
+              </div>
+            </div>
+            <span class="pill pill-green">100% OKRs</span>
+          </div>
+          <div class="stat-strip">
+            <div class="mini-stat"><div class="mini-stat-val">2</div><div class="mini-stat-lbl">Active Repos</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">264</div><div class="mini-stat-lbl">Total Commits</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">1 Ind / 1 Unit</div><div class="mini-stat-lbl">Synup OKRs</div></div>
+          </div>
+          <ul>
+            <li><strong>EcoTrust Evaluation (75 commits):</strong> Complete Oracle mart removal &amp; PG <code>gate_lease</code>, TATA V2 API &amp; HTTP-406 polling, CBI bounced-cheque registry, <code>ASSESS_ALL</code> job, RBAC/XSS/SSRF hardening, Go 1.27 / Node 26 / Vite 8 upgrade.</li>
+            <li><strong><code>scf-all</code> (189 commits):</strong> Node 24 LTS CI (<code>!8342</code>–<code>!8354</code>), BullMQ &amp; Bull Board (<code>!8328</code>, <code>!8361</code>), Keycloak/Rspack/MikroORM fixes, Moadian barat rule (<code>!8266</code>), BOP seller-sign exemption (<code>!9066</code>), <code>payDebt</code> job (<code>!9078</code>).</li>
+          </ul>
+        </div>
+
+        <!-- Behzad -->
+        <div class="member-card" data-cat="ops">
+          <div class="member-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#b45309,#d97706);">BS</div>
+              <div>
+                <div class="member-name rtl">بهزاد شفیعی</div>
+                <div class="member-role rtl">برنامه نویس بک اند &middot; عملیات</div>
+              </div>
+            </div>
+            <span class="pill pill-green">100% OKRs</span>
+          </div>
+          <div class="stat-strip">
+            <div class="mini-stat"><div class="mini-stat-val">1,085</div><div class="mini-stat-lbl">Jira (1,007 Done)</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">82</div><div class="mini-stat-lbl">Git Commits</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">1 Ind (3 KR)</div><div class="mini-stat-lbl">Jira OKR</div></div>
+          </div>
+          <ul>
+            <li><strong>Jira Operations (92.8% completion):</strong> 355 settlement/debtor/reconciliation, 180 registration/enactment/credit, 148 amount/due-date/letters, 102 operational errors, 63 cancellations, 37 eBoE, 32 Moadian/invoices.</li>
+            <li><strong>12 Automation Stories (<code>SP</code>):</strong> Nightly 3 AM debtor repayment job (<code>SP-7072</code>), invoice release on cancel (<code>SP-9842</code>), Shayan/TATA &amp; Barook discrepancy reports (<code>SP-6394</code>, <code>SP-6042</code>), enactment cancellation (<code>SP-14735</code>).</li>
+            <li><strong><code>scf-all</code> (82 commits):</strong> <code>getRemovePaymentList</code>, <code>removePayment</code> (<code>SP-14607</code>), BOP cron memory &amp; BigInt fixes (<code>!8803</code>–<code>!8852</code>), TATA <code>APPLIED</code> (<code>!8838</code>).</li>
+          </ul>
+        </div>
+
+        <!-- AmirMahmood -->
+        <div class="member-card" data-cat="ops">
+          <div class="member-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#6d28d9,#7c3aed);">AK</div>
+              <div>
+                <div class="member-name rtl">امیرمحمود کنگرلو</div>
+                <div class="member-role rtl">برنامه نویس بک اند &middot; عملیات</div>
+              </div>
+            </div>
+            <span class="pill pill-green">100% OKRs</span>
+          </div>
+          <div class="stat-strip">
+            <div class="mini-stat"><div class="mini-stat-val">258</div><div class="mini-stat-lbl">Jira (195 Done)</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">59</div><div class="mini-stat-lbl">Git Commits</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">2 Ind (4 KR)</div><div class="mini-stat-lbl">Dev + Jira OKRs</div></div>
+          </div>
+          <ul>
+            <li><strong><code>scf-all</code> Engineering (59 commits):</strong> Online check before signing (<code>SP-15574</code>), configurable gateway flow (<code>SP-15672</code>), super-admin enactment activation (<code>SP-15680</code>), Kasbe-No plans (<code>SP-15715</code>), enactment extension (<code>SD-20857</code>), BOP validation (<code>SP-15810</code>), national ID reports (<code>SP-15926</code>).</li>
+            <li><strong>Jira Operations (258 issues, 195 Done):</strong> 59 <code>SP</code> backend tasks, 52 settlements/debtors, 48 enactments/credit, 38 amount/due-date/letters, plus super-admin LOS/collateral management story (<code>SP-16045</code>).</li>
+          </ul>
+        </div>
+
+        <!-- Mohammad -->
+        <div class="member-card" data-cat="ops">
+          <div class="member-top">
+            <div class="avatar-wrap">
+              <div class="avatar" style="background:linear-gradient(135deg,#334155,#475569);">MM</div>
+              <div>
+                <div class="member-name rtl">محمد میرزایی</div>
+                <div class="member-role rtl">کارشناس پشتیبانی فنی</div>
+              </div>
+            </div>
+            <span class="pill pill-green">100% OKRs</span>
+          </div>
+          <div class="stat-strip">
+            <div class="mini-stat"><div class="mini-stat-val">482</div><div class="mini-stat-lbl">Jira (413 Done)</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">0</div><div class="mini-stat-lbl">Git Commits</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">1 Ind (3 KR)</div><div class="mini-stat-lbl">Jira OKR</div></div>
+          </div>
+          <ul>
+            <li><strong>Frontline Support (<code>391 SD + 91 SP</code>, 85.7% Done):</strong> 101 registration/enactments/credit, 86 operational requests (e.g., <code>SD-20798</code> Kasbe-No expiry extension), 82 SEPAM/BRT errors, 74 settlements/debtors.</li>
+            <li><strong>eBoE &amp; Compliance:</strong> 64 eBoE issues (e.g., <code>SD-20964</code> Mobarakeh image), 25 amount/due-date/letters, 21 Moadian/invoices (<code>SD-20954</code>), 21 signing/auth fixes, 8 cancellations.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete 16-Repo GitLab Table -->
+    <section id="gitlab" class="section">
+      <div class="section-head">
+        <div>
+          <h2>GitLab Repository Inventory (16 Active Team Repos)</h2>
+          <p class="section-desc">Filtered from 52 accessible projects (30 inactive before Sep 23 skipped; 6 active repos with 0 Core Squad commits excluded).</p>
+        </div>
+        <div class="filter-bar" id="repo-filters">
+          <button class="pill-btn active" onclick="filterRepos('all', this)">All (16)</button>
+          <button class="pill-btn" onclick="filterRepos('scf-all', this)">scf-all (1)</button>
+          <button class="pill-btn" onclick="filterRepos('core', this)">SCF Core &amp; eBoE (9)</button>
+          <button class="pill-btn" onclick="filterRepos('ecotrade', this)">Eco-Trade (2)</button>
+          <button class="pill-btn" onclick="filterRepos('ecotrust', this)">EcoTrust (1)</button>
+          <button class="pill-btn" onclick="filterRepos('orbiter', this)">Orbiter (2)</button>
+          <button class="pill-btn" onclick="filterRepos('kudora', this)">Kudora (1)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="repo-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Repository Path</th>
+              <th>Track</th>
+              <th>Branch</th>
+              <th>Last Activity</th>
+              <th class="num">Team Commits</th>
+              <th>Core Squad Contributors</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-track="scf-all">
+              <td><code>486</code></td>
+              <td><code>tejaratshayan/scf-servicing-platform/super-nova/scf-all</code></td>
+              <td><span class="pill pill-blue">scf-all</span></td>
+              <td><code>develop</code></td>
+              <td>2026-12-15</td>
+              <td class="num">1,088</td>
+              <td>Kiarash (362), Hossein (253), Sajjad (189), Amin (143), Behzad (82), AmirMahmood (59)</td>
+            </tr>
+            <tr data-track="core">
+              <td><code>619</code></td>
+              <td><code>tejaratshayan/core/core-engine</code></td>
+              <td><span class="pill pill-blue">SCF Core</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-10</td>
+              <td class="num">761</td>
+              <td>Amin Alizadeh (100% — 353 squashed on <code>main</code>, 761 across branches)</td>
+            </tr>
+            <tr data-track="core">
+              <td><code>631</code></td>
+              <td><code>tejaratshayan/core/core-eboe</code></td>
+              <td><span class="pill pill-blue">SCF Core</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-10</td>
+              <td class="num">&gt;100</td>
+              <td>Amin Alizadeh (100% — standalone eBoE service E0–E7)</td>
+            </tr>
+            <tr data-track="core">
+              <td><code>657</code></td>
+              <td><code>tejaratshayan/core/core-api</code></td>
+              <td><span class="pill pill-blue">SCF Core</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-10</td>
+              <td class="num">Split*</td>
+              <td>Amin Alizadeh (100% — ADR-012 split, <code>v0.1.0</code>–<code>v0.6.0</code>)</td>
+            </tr>
+            <tr data-track="core">
+              <td><code>658</code></td>
+              <td><code>tejaratshayan/core/core-reconciler</code></td>
+              <td><span class="pill pill-blue">SCF Core</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-10</td>
+              <td class="num">Split*</td>
+              <td>Amin Alizadeh (100% — ADR-012 split, <code>v0.1.0</code>–<code>v0.6.0</code>)</td>
+            </tr>
+            <tr data-track="core">
+              <td><code>660</code></td>
+              <td><code>tejaratshayan/core/core-scheduler</code></td>
+              <td><span class="pill pill-blue">SCF Core</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-10</td>
+              <td class="num">Split*</td>
+              <td>Amin Alizadeh (100% — ADR-013 split, <code>v0.1.0</code>–<code>v0.5.0</code>)</td>
+            </tr>
+            <tr data-track="core">
+              <td><code>656</code></td>
+              <td><code>tejaratshayan/core/core-web</code></td>
+              <td><span class="pill pill-blue">SCF Core</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-10</td>
+              <td class="num">Split*</td>
+              <td>Amin Alizadeh (100% — operator console split, <code>v0.1.0</code>–<code>v0.2.0+</code>)</td>
+            </tr>
+            <tr data-track="core">
+              <td><code>645</code></td>
+              <td><code>tejaratshayan/core/core-eboe-mock</code></td>
+              <td><span class="pill pill-blue">SCF Core</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-10</td>
+              <td class="num">14</td>
+              <td>Amin Alizadeh (100% after initial setup)</td>
+            </tr>
+            <tr data-track="core">
+              <td><code>665</code></td>
+              <td><code>tejaratshayan/core/core-eboe-client-api</code></td>
+              <td><span class="pill pill-blue">SCF Core</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-10</td>
+              <td class="num">Active</td>
+              <td>Amin Alizadeh (100% — Go BFF &amp; 8 E2E QA scenarios)</td>
+            </tr>
+            <tr data-track="core">
+              <td><code>672</code></td>
+              <td><code>tejaratshayan/core/core-eboe-client-web</code></td>
+              <td><span class="pill pill-blue">SCF Core</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-10</td>
+              <td class="num">25*</td>
+              <td>Amin Alizadeh (100% — Vue 3 EN/FA RTL client UI)</td>
+            </tr>
+            <tr data-track="ecotrade">
+              <td><code>653</code></td>
+              <td><code>tejaratshayan/ecotrade/backend/ecotrade</code></td>
+              <td><span class="pill pill-teal">Eco-Trade</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-15</td>
+              <td class="num">305</td>
+              <td>Hossein Mohammadi (292), Kiarash M.G. (13)</td>
+            </tr>
+            <tr data-track="ecotrade">
+              <td><code>654</code></td>
+              <td><code>tejaratshayan/ecotrade/frontend/ecotrade-web</code></td>
+              <td><span class="pill pill-teal">Eco-Trade</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-15</td>
+              <td class="num">169</td>
+              <td>Hossein Mohammadi (168), Kiarash M.G. (1)</td>
+            </tr>
+            <tr data-track="ecotrust">
+              <td><code>606</code></td>
+              <td><code>tejaratshayan/ecotrust/services/evaluation</code></td>
+              <td><span class="pill pill-blue">EcoTrust</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-03</td>
+              <td class="num">82</td>
+              <td>Sajjad Servatjoo (75), Amin Alizadeh (7)</td>
+            </tr>
+            <tr data-track="orbiter">
+              <td><code>587</code></td>
+              <td><code>tejaratshayan/orbiter/services/engine</code></td>
+              <td><span class="pill pill-blue">Orbiter</span></td>
+              <td><code>main</code></td>
+              <td>2026-12-15</td>
+              <td class="num">33</td>
+              <td>Amin Alizadeh (100%)</td>
+            </tr>
+            <tr data-track="orbiter">
+              <td><code>590</code></td>
+              <td><code>tejaratshayan/orbiter/clients/orbital-web</code></td>
+              <td><span class="pill pill-blue">Orbiter</span></td>
+              <td><code>develop</code></td>
+              <td>2026-12-08</td>
+              <td class="num">30</td>
+              <td>Amin Alizadeh (100%)</td>
+            </tr>
+            <tr data-track="kudora">
+              <td><code>610</code></td>
+              <td><code>tejaratshayan/kudora/platform</code></td>
+              <td><span class="pill pill-blue">Kudora</span></td>
+              <td><code>master</code></td>
+              <td>2026-09-23</td>
+              <td class="num">11</td>
+              <td>Amin Alizadeh (100% — all commits on 2026-09-23)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:12px 0 0;">*<code>core-api</code>, <code>core-reconciler</code>, <code>core-scheduler</code>, <code>core-web</code>, and <code>core-eboe-client-web</code> preserve pre-split history imported from <code>core-engine</code> / <code>core-eboe-client-api</code> via <code>git filter-repo</code> / <code>git subtree split</code>; grouped into the <strong>~800+ unique</strong> SCF Core &amp; eBoE track total without double-counting.</p>
+    </section>
+
+    <!-- Jira Deep-Dive -->
+    <section id="jira" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Jira Operations &amp; Support Deep-Dive (RapidView 46: <code>Support team</code>)</h2>
+          <p class="section-desc">Paeez issues across <code>SD</code> (Service Desk, Filter 11303) &amp; <code>SP</code> (Ecotam 3). Board workflow: <code>Backlog &rarr; Open &rarr; Analyzing &rarr; Level 1 Support &rarr; In Progress &rarr; PO Analysis &rarr; Level 3 Support &rarr; LVL3 checked &rarr; pending &rarr; Resolved &rarr; Done</code>.</p>
+        </div>
+      </div>
+
+      <div class="jira-grid">
+        <div class="jira-box">
+          <h4>Behzad Shafiei (<code>B.Shafiei</code>) &mdash; 1,085 Issues</h4>
+          <div style="font-size:12.5px;color:var(--muted);"><code>375 SD</code> + <code>710 SP</code> &middot; Done/Closed: <strong>1,007 (92.8%)</strong> &middot; In Progress: 44 &middot; To Do: 34</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:92.8%;"></div></div>
+          <div style="font-size:12px;color:var(--ink-2);">Types: Task (729), Incident (267), Bug (76), Story (12), Sub-task (1). Top Labels: <code>Support-team</code> (1,017), <code>SME</code> (613), <code>کسب-نو-مویرگی</code> (452), <code>B2B</code> (433), <code>letter</code> (189).</div>
+        </div>
+        <div class="jira-box">
+          <h4>Mohammad Mirzaei (<code>M.Mirzaei</code>) &mdash; 482 Issues</h4>
+          <div style="font-size:12.5px;color:var(--muted);"><code>391 SD</code> + <code>91 SP</code> &middot; Done/Closed: <strong>413 (85.7%)</strong> &middot; In Progress: 64 &middot; Pending: 5</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:85.7%;"></div></div>
+          <div style="font-size:12px;color:var(--ink-2);">Types: Incident (278), Task (113), Bug (88), Story (3). Top Labels: <code>Support-team</code> (461), <code>B2B</code> (310), <code>SME</code> (136), <code>صنف_نو</code> (89), <code>کسب-نو-مویرگی</code> (64).</div>
+        </div>
+        <div class="jira-box">
+          <h4>AmirMahmood Kangarloo (<code>AM.Kangarloo</code>) &mdash; 258 Issues</h4>
+          <div style="font-size:12.5px;color:var(--muted);"><code>25 SD</code> + <code>233 SP</code> &middot; Done/Closed: <strong>195 (75.6%)</strong> &middot; In Progress: 21 &middot; To Do: 42</div>
+          <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:75.6%;"></div></div>
+          <div style="font-size:12px;color:var(--ink-2);">Types: Task (177), Sub-task (33), Bug (29), Incident (17), Story (2). Top Labels: <code>Support-team</code> (190), <code>SME</code> (121), <code>B2B</code> (96), <code>کسب-نو-مویرگی</code> (91), <code>letter</code> (47).</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Theme (<span class="rtl">حوزه تیکت‌ها</span>)</th>
+              <th class="num">Behzad</th>
+              <th class="num">Mohammad</th>
+              <th class="num">AmirMahmood</th>
+              <th class="num">Total</th>
+              <th>Sample Verified Ticket Keys</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rtl">تسویه / بدهکاران / تنزیل / مغایرت مالی</td>
+              <td class="num">355</td><td class="num">74</td><td class="num">52</td><td class="num">481</td>
+              <td><code>SD-20648</code>, <code>SD-20777</code>, <code>SD-20926</code>, <code>SD-20840</code>, <code>SP-15210</code>, <code>SP-16066</code></td>
+            </tr>
+            <tr>
+              <td class="rtl">ثبت‌نام / مصوبه / تخصیص اعتبار</td>
+              <td class="num">180</td><td class="num">101</td><td class="num">48</td><td class="num">329</td>
+              <td><code>SP-16094</code>, <code>SD-20770</code>, <code>SD-20817</code>, <code>SD-20888</code>, <code>SP-15464</code>, <code>SP-12945</code></td>
+            </tr>
+            <tr>
+              <td class="rtl">سایر تسک‌ها و درخواست‌های عملیاتی / بک‌اند <code>SP</code></td>
+              <td class="num">149</td><td class="num">86</td><td class="num">59</td><td class="num">294</td>
+              <td><code>SP-16671</code>, <code>SD-20798</code>, <code>SD-20935</code>, <code>SP-15672</code>, <code>SP-15808</code>, <code>SP-16093</code></td>
+            </tr>
+            <tr>
+              <td class="rtl">اصلاح مبلغ / سررسید / نامه‌های اداری</td>
+              <td class="num">148</td><td class="num">25</td><td class="num">38</td><td class="num">211</td>
+              <td><code>SD-19962</code>, <code>SD-20885</code>, <code>SD-20838</code>, <code>SD-20860</code>, <code>SD-20875</code>, <code>SP-15946</code></td>
+            </tr>
+            <tr>
+              <td class="rtl">سایر خطاها و اشکالات عملیاتی / سپام و BRT</td>
+              <td class="num">102</td><td class="num">82</td><td class="num">24</td><td class="num">208</td>
+              <td><code>SP-16004</code>, <code>SD-20625</code>, <code>SD-20815</code>, <code>SD-20902</code>, <code>SD-18203</code>, <code>SP-13088</code></td>
+            </tr>
+            <tr>
+              <td class="rtl">برات الکترونیک</td>
+              <td class="num">37</td><td class="num">64</td><td class="num">6</td><td class="num">107</td>
+              <td><code>SP-16129</code>, <code>SP-16003</code>, <code>SD-20964</code>, <code>SD-20931</code>, <code>SD-20943</code>, <code>SD-18718</code></td>
+            </tr>
+            <tr>
+              <td class="rtl">ابطال مصوبه / اعتبار / دستور پرداخت</td>
+              <td class="num">63</td><td class="num">8</td><td class="num">15</td><td class="num">86</td>
+              <td><code>SD-20895</code>, <code>SD-20433</code>, <code>SD-19618</code>, <code>SD-20952</code>, <code>SP-16045</code>, <code>SP-15476</code></td>
+            </tr>
+            <tr>
+              <td class="rtl">فاکتور / مودیان / اسناد و لاگ</td>
+              <td class="num">32</td><td class="num">21</td><td class="num">9</td><td class="num">62</td>
+              <td><code>SP-16673</code>, <code>SD-20896</code>, <code>SD-20954</code>, <code>SD-20773</code>, <code>SD-20868</code>, <code>SP-12108</code></td>
+            </tr>
+            <tr>
+              <td class="rtl">امضا / احراز هویت</td>
+              <td class="num">19</td><td class="num">21</td><td class="num">7</td><td class="num">47</td>
+              <td><code>SP-15714</code>, <code>SP-13349</code>, <code>SD-20937</code>, <code>SP-13532</code>, <code>SP-12989</code>, <code>SP-12717</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Complete Synup OKR Alignment Tree with Full KRs -->
+    <section id="okr" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Synup OKR Alignment Registry (<span class="rtl">۱۷ هدف &mdash; ۱۰۰٪ در مسیر</span>)</h2>
+          <p class="section-desc">Expand any card below to inspect all verified Persian Key Results under Period <span class="rtl">سال ۱۴۰۵</span> and Visibility <span class="rtl">همه همکاران</span>.</p>
+        </div>
+      </div>
+
+      <div class="okr-grid">
+        <!-- Tree 1: SCF Core -->
+        <div class="okr-tree">
+          <div class="okr-unit">
+            <div class="okr-title-row">
+              <div class="okr-title">واحد ۱: طراحی و پیاده‌سازی پلتفرم نسل جدید هسته و برات الکترونیک (SCF Core &amp; eBoE) — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">مسئول: امین علیزاده &middot; ۳ KR &middot; <a href="https://synup.ir/okr/objectives/01a27abd-1b18-78ee-871c-a9c50704984b" target="_blank">مشاهده در سیناپس &nearr;</a></div>
+            <details class="kr-list" open>
+              <summary>مشاهده نتایج کلیدی (۳ KR)</summary>
+              <ul>
+                <li>استقرار موتور ارکستریشن core-engine و جداسازی سرویس‌های core-api، core-reconciler، core-scheduler و کنسول core-web با معماری چندنسخه‌ای و امنیت sentinel (۱۰۰٪)</li>
+                <li>پیاده‌سازی سرویس مستقل برات الکترونیک (core-eboe) شامل دامنه مالی، ۷ ورک‌فلو، وب‌هوک امضاشده و یکپارچه‌سازی TATA/SAMAT (۱۰۰٪)</li>
+                <li>تحویل محیط ماک قراردادی (core-eboe-mock) و کلاینت تست/QA برات الکترونیک (core-eboe-client) با ۸ سناریوی E2E (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+          <div class="okr-ind">
+            <div class="okr-title-row">
+              <div class="okr-title">فردی (امین علیزاده): پیاده‌سازی معماری ماژولار SCF Core، سرویس core-eboe و مجموعه ماک/کلاینت تست — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">۳ KR &middot; <a href="https://synup.ir/okr/objectives/01a27ace-86d3-7371-a267-72dd83367381" target="_blank">مشاهده &nearr;</a></div>
+            <details class="kr-list">
+              <summary>مشاهده نتایج کلیدی (۳ KR)</summary>
+              <ul>
+                <li>توسعه موتور core-engine (نسخه‌های v0.1.0 تا v0.11.0)، معماری پرووایدر جنریک (ADR-011) و تفکیک سرویس‌های core-api، core-reconciler، core-scheduler و core-web (۱۰۰٪)</li>
+                <li>پیاده‌سازی سرویس مستقل core-eboe شامل دامنه برات الکترونیک، ۷ ورک‌فلو، وب‌هوک HMAC، کارمزد/استرداد و هم‌راستایی TATA/SAMAT (۱۰۰٪)</li>
+                <li>ساخت مجموعه تست و ماک قراردادی (core-eboe-mock، core-eboe-client-api و core-eboe-client-web) با ۸ سناریوی E2E و تزریق خطا (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- Tree 2: scf-all -->
+        <div class="okr-tree">
+          <div class="okr-unit">
+            <div class="okr-title-row">
+              <div class="okr-title">واحد ۲: توسعه، مقیاس‌پذیری و پایداری سامانه هسته تامین مالی زنجیره‌ای (scf-all) — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">مسئول: امین علیزاده &middot; ۳ KR &middot; <a href="https://synup.ir/okr/objectives/01a27ac0-8a02-7bbb-a0b0-9d72a769fc91" target="_blank">مشاهده در سیناپس &nearr;</a></div>
+            <details class="kr-list" open>
+              <summary>مشاهده نتایج کلیدی (۳ KR)</summary>
+              <ul>
+                <li>پیاده‌سازی تسویه چندحسابی، ارتقای BullMQ/صف‌ها/DLQ و مشاهده‌پذیری OpenTelemetry و SigNoz (۱۰۰٪)</li>
+                <li>توسعه و تکمیل جریان‌های مصوبات، برات الکترونیک، کسب‌نو و حذف/لغو پرداخت و رفع باگ‌های بحرانی تولید (۱۰۰٪)</li>
+                <li>ارتقای پایداری زیرساخت (Node 24 CI، Keycloak/Bull Board، بهینه‌سازی کران‌جاب‌ها، سخت‌سازی امنیتی) و مدیریت انتشار منظم (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+          <div class="okr-ind">
+            <div class="okr-title-row">
+              <div class="okr-title">فردی (امین علیزاده): مدیریت انتشار، سخت‌سازی امنیتی و پایداری سامانه scf-all — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">۲ KR &middot; <a href="https://synup.ir/okr/objectives/01a27ad0-116c-77d1-bf76-913465cb6d1e" target="_blank">مشاهده &nearr;</a></div>
+            <details class="kr-list">
+              <summary>مشاهده نتایج کلیدی (۲ KR)</summary>
+              <ul>
+                <li>مدیریت منظم انتشار نسخه‌ها در شاخه‌های develop، staging و production و اعمال هات‌فیکس‌های بحرانی (۱۰۰٪)</li>
+                <li>سخت‌سازی لاگر درخواست‌ها و خطاهای GraphQL و رفع تداخل مایگریشن‌های دامنه ممیزی (Audit) (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+          <div class="okr-ind">
+            <div class="okr-title-row">
+              <div class="okr-title">فردی (کیارش ملاغلام شاهرودی): پیاده‌سازی تسویه چندحسابی، مقیاس‌پذیری صف‌ها/DLQ، مشاهده‌پذیری OTel و ماژول اعتبار Eco-Trade — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">۳ KR &middot; <a href="https://synup.ir/okr/objectives/01a27ae5-e504-71b7-bb49-81c5bdcbf6d1" target="_blank">مشاهده &nearr;</a></div>
+            <details class="kr-list">
+              <summary>مشاهده نتایج کلیدی (۳ KR)</summary>
+              <ul>
+                <li>پیاده‌سازی تسویه چندحسابی، پرداخت دوگانه بدهکار، کارمزد گروهی و بازپیاده‌سازی بستانکاران و جریان‌های مصوبات در scf-all (۱۰۰٪)</li>
+                <li>ارتقای BullMQ، قفل Redis Lua، مصرف‌کنندگان DLQ، سخت‌سازی IDOR/احراز هویت و پیاده‌سازی لاگینگ OTel/SigNoz (۱۰۰٪)</li>
+                <li>پیاده‌سازی ماژول اعتبار و استعلام Eco-Trade در scf-all و بهبود SSO و مشاهده‌پذیری در ecotrade (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+          <div class="okr-ind">
+            <div class="okr-title-row">
+              <div class="okr-title">فردی (امیرمحمود کنگرلو): توسعه قابلیت‌های مصوبات، طرح‌های کسب‌نو، اعتبارسنجی BOP و جریان امضای دیجیتال در scf-all — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">۲ KR &middot; <a href="https://synup.ir/okr/objectives/01a27af3-ec94-7eaf-939b-c2857fba9265" target="_blank">مشاهده &nearr;</a></div>
+            <details class="kr-list">
+              <summary>مشاهده نتایج کلیدی (۲ KR)</summary>
+              <ul>
+                <li>توسعه و اصلاح جریان‌های مصوبات (فعال‌سازی سوپرادمین، تمدید تاریخ پایان)، طرح‌های فروشنده کسب‌نو و افزودن شناسه ملی در گزارش‌ها (۱۰۰٪)</li>
+                <li>پیاده‌سازی بررسی آنلاین پیش از امضای دیجیتال، جریان قابل تنظیم درگاه، اعتبارسنجی مبلغ BOP و حذف پیش‌نویس از API (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- Tree 3: Eco-Trade -->
+        <div class="okr-tree">
+          <div class="okr-unit">
+            <div class="okr-title-row">
+              <div class="okr-title">واحد ۳: طراحی و پیاده‌سازی پلتفرم Eco-Trade (بک‌اند و فرانت‌اند) — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">مسئول: امین علیزاده &middot; ۲ KR &middot; <a href="https://synup.ir/okr/objectives/01a27ac4-4f24-7502-8cb4-6cf1b9f078cf" target="_blank">مشاهده در سیناپس &nearr;</a></div>
+            <details class="kr-list" open>
+              <summary>مشاهده نتایج کلیدی (۲ KR)</summary>
+              <ul>
+                <li>پیاده‌سازی سرویس بک‌اند ecotrade شامل بازارچه B2B، احراز هویت/SSO، امضای دیجیتال Dastine، اعتبار اکوتام و پرداخت صندوق (۱۰۰٪)</li>
+                <li>پیاده‌سازی رابط کاربری PWA ecotrade-web شامل پنل مشتریان، کنسول اپراتور، امضای توکن، پرداخت و برات الکترونیک (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+          <div class="okr-ind">
+            <div class="okr-title-row">
+              <div class="okr-title">فردی (حسین محمدی): طراحی و پیاده‌سازی کامل بک‌اند و فرانت‌اند پلتفرم Eco-Trade و مشارکت در توسعه هسته scf-all — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">۳ KR &middot; <a href="https://synup.ir/okr/objectives/01a27ad8-76cf-7ebc-a55d-e7e085812ac4" target="_blank">مشاهده &nearr;</a></div>
+            <details class="kr-list">
+              <summary>مشاهده نتایج کلیدی (۳ KR)</summary>
+              <ul>
+                <li>پیاده‌سازی کامل بک‌اند ecotrade شامل بازارچه B2B، چندسازمانی RLS، SSO/Keycloak، امضای Dastine، اعتبار اکوتام، پرداخت صندوق و گزارش‌گیری (۱۰۰٪)</li>
+                <li>پیاده‌سازی کامل فرانت‌اند PWA ecotrade-web با Next.js 15، BFF OIDC/PKCE، کنسول اپراتور، امضای توکن، پرداخت و برات الکترونیک (۱۰۰٪)</li>
+                <li>مشارکت مستمر در توسعه و ادغام تغییرات هسته سامانه scf-all (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- Tree 4: EcoTrust -->
+        <div class="okr-tree">
+          <div class="okr-unit">
+            <div class="okr-title-row">
+              <div class="okr-title">واحد ۴: توسعه و بازآرایی سرویس ارزیابی اعتباری (EcoTrust) — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">مسئول: سجاد ثروت جو &middot; ۱ KR &middot; <a href="https://synup.ir/okr/objectives/01a27ac7-a565-7583-b264-0d8362213775" target="_blank">مشاهده در سیناپس &nearr;</a></div>
+            <details class="kr-list" open>
+              <summary>مشاهده نتایج کلیدی (۱ KR)</summary>
+              <ul>
+                <li>حذف کامل Oracle و ارتقای سرویس ارزیابی ecotrust/evaluation (TATA V2، چک برگشتی بانک مرکزی، جاب ارزیابی جمعی، امنیت و ارتقای زنجیره ابزار) (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+          <div class="okr-ind">
+            <div class="okr-title-row">
+              <div class="okr-title">فردی (سجاد ثروت جو): توسعه و بازآرایی سرویس ارزیابی EcoTrust و ارتقای زیرساخت/CI در scf-all — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">۲ KR &middot; <a href="https://synup.ir/okr/objectives/01a27aec-4051-74e4-a2bd-00699c77aba2" target="_blank">مشاهده &nearr;</a></div>
+            <details class="kr-list">
+              <summary>مشاهده نتایج کلیدی (۲ KR)</summary>
+              <ul>
+                <li>حذف کامل Oracle، یکپارچه‌سازی TATA V2 و چک برگشتی بانک مرکزی، جاب ASSESS_ALL و ارتقای امنیت و زنجیره ابزار (Go 1.27/Node 26/Vite 8) در ecotrust/evaluation (۱۰۰٪)</li>
+                <li>ارتقای CI به Node 24 LTS، رفع مشکلات BullMQ/Keycloak/Rspack و توسعه قواعد مودیان، معافیت امضای BOP و تسویه چندحسابی در scf-all (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- Tree 5: Orbiter -->
+        <div class="okr-tree">
+          <div class="okr-unit">
+            <div class="okr-title-row">
+              <div class="okr-title">واحد ۵: توسعه پلتفرم درگاه API (Orbiter) — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">مسئول: امین علیزاده &middot; ۲ KR &middot; <a href="https://synup.ir/okr/objectives/01a27af7-eb15-73ef-aead-36d097c8a2ce" target="_blank">مشاهده در سیناپس &nearr;</a></div>
+            <details class="kr-list" open>
+              <summary>مشاهده نتایج کلیدی (۲ KR)</summary>
+              <ul>
+                <li>توسعه موتور درگاه Orbiter (engine) شامل احراز هویت oauth2_form، ساختار Vault، مسیریابی و مدیریت حساب‌های سرویس Keycloak (۱۰۰٪)</li>
+                <li>توسعه و بازطراحی پنل مدیریتی orbital-web با سیستم طراحی جدید، پشتیبانی احراز هویت oauth2_form و مدیریت حساب‌های سرویس (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+          <div class="okr-ind">
+            <div class="okr-title-row">
+              <div class="okr-title">فردی (امین علیزاده): توسعه موتور و پنل پلتفرم درگاه Orbiter — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">۱ KR &middot; <a href="https://synup.ir/okr/objectives/01a27ad1-4828-7360-8205-787b69851098" target="_blank">مشاهده &nearr;</a></div>
+            <details class="kr-list">
+              <summary>مشاهده نتایج کلیدی (۱ KR)</summary>
+              <ul>
+                <li>توسعه موتور Orbiter و پنل orbital-web شامل احراز هویت oauth2_form، ساختار Vault، مدیریت حساب‌های سرویس Keycloak و سیستم طراحی جدید (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- Tree 6: Kudora -->
+        <div class="okr-tree">
+          <div class="okr-unit">
+            <div class="okr-title-row">
+              <div class="okr-title">واحد ۶: توسعه و تکمیل پلتفرم Kudora — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">مسئول: امین علیزاده &middot; ۳ KR &middot; <a href="https://synup.ir/okr/objectives/01a27af9-ac4b-71f8-8155-bddc99c4825a" target="_blank">مشاهده در سیناپس &nearr;</a></div>
+            <details class="kr-list" open>
+              <summary>مشاهده نتایج کلیدی (۳ KR)</summary>
+              <ul>
+                <li>پیاده‌سازی کران‌جاب رول‌اور ماهانه شمسی، کنترل‌های ضدتبانی دوره‌ای و کلید بازنشانی محدودیت ارسال در پلتفرم Kudora (۱۰۰٪)</li>
+                <li>تکمیل سیستم نظرسنجی‌های قابل ویرایش و لیدربورد دفتری با تب‌های ماهانه، فصلی و سالانه شمسی در Kudora (۱۰۰٪)</li>
+                <li>تکمیل یکپارچه‌سازی و نگهداری قابلیت‌های سطح واحد Kudora (ادغام‌شده در سطح واحد، ۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <!-- Tree 7: Jira Operations & Support -->
+        <div class="okr-tree" style="grid-column: 1 / -1;">
+          <div class="okr-unit">
+            <div class="okr-title-row">
+              <div class="okr-title">واحد ۷: پشتیبانی فنی و اجرای درخواست‌های عملیاتی سامانه (Jira Service Desk) — پاییز ۱۴۰۵</div>
+              <span class="pill pill-green">۱۰۰٪</span>
+            </div>
+            <div class="okr-meta">مسئول: امین علیزاده &middot; ۲ KR &middot; <a href="https://synup.ir/okr/objectives/01a27b1d-dcae-7c34-bfed-45e03421e90a" target="_blank">مشاهده در سیناپس &nearr;</a></div>
+            <details class="kr-list" open>
+              <summary>مشاهده نتایج کلیدی (۲ KR)</summary>
+              <ul>
+                <li>رسیدگی و بستن بیش از ۱۴۰۰ تیکت عملیاتی و پشتیبانی (SD/SP) توسط تیم عملیات در حوزه‌های تسویه، مصوبات، برات الکترونیک و نامه‌های اداری (۱۰۰٪)</li>
+                <li>پیاده‌سازی ابزارها، گزارش‌های مغایرت و جاب‌های خودکارسازی پشتیبانی برای کاهش خطاهای تکرارشونده عملیاتی (۱۰۰٪)</li>
+              </ul>
+            </details>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;">
+            <div class="okr-ind">
+              <div class="okr-title-row">
+                <div class="okr-title">فردی (بهزاد شفیعی): پاسخگویی به تیکت‌های عملیاتی، رفع مغایرت‌های مالی و پشتیبانی فنی (Jira) — پاییز ۱۴۰۵</div>
+                <span class="pill pill-green">۱۰۰٪</span>
+              </div>
+              <div class="okr-meta">۳ KR &middot; <a href="https://synup.ir/okr/objectives/01a27b2b-df54-7c6a-9bc1-24ee5df7ec6b" target="_blank">مشاهده &nearr;</a></div>
+              <details class="kr-list">
+                <summary>مشاهده نتایج کلیدی (۳ KR)</summary>
+                <ul>
+                  <li>رسیدگی و رفع بیش از ۳۵۰ تیکت تسویه، بدهکاران، تنزیل و مغایرت‌های مالی و ۱۸۰ تیکت ثبت‌نام، مصوبه و تخصیص اعتبار در جیرا (SD/SP) (۱۰۰٪)</li>
+                  <li>انجام بیش از ۲۱۰ درخواست اصلاح مبلغ، سررسید، نامه‌های اداری و ابطال مصوبه/برات و رفع خطاهای عملیاتی برات و مودیان (۱۰۰٪)</li>
+                  <li>پیاده‌سازی و تکمیل تسک‌های خودکارسازی و گزارش‌های مغایرت پشتیبانی (جاب بازپرداخت بدهکاران، آزادسازی فاکتور و گزارش‌های تاتا/باروک) (۱۰۰٪)</li>
+                </ul>
+              </details>
+            </div>
+            <div class="okr-ind">
+              <div class="okr-title-row">
+                <div class="okr-title">فردی (محمد میرزایی): پشتیبانی فنی و رسیدگی به تیکت‌های عملیاتی و اپراتورها (Jira Service Desk) — پاییز ۱۴۰۵</div>
+                <span class="pill pill-green">۱۰۰٪</span>
+              </div>
+              <div class="okr-meta">۳ KR &middot; <a href="https://synup.ir/okr/objectives/01a27b2f-e37a-7b8c-a68e-d109c6b9586c" target="_blank">مشاهده &nearr;</a></div>
+              <details class="kr-list">
+                <summary>مشاهده نتایج کلیدی (۳ KR)</summary>
+                <ul>
+                  <li>رسیدگی و رفع بیش از ۱۷۵ تیکت در حوزه‌های ثبت‌نام، مصوبه، تخصیص اعتبار، تسویه، بدهکاران و تنزیل در جیرا (SD/SP) (۱۰۰٪)</li>
+                  <li>پیگیری و رفع بیش از ۱۴۵ تیکت خطاهای برات الکترونیک، صدور کد سپام، خطاهای BRT و اختلالات امضا/احراز هویت (۱۰۰٪)</li>
+                  <li>انجام درخواست‌های عملیاتی اپراتورها شامل اصلاح سررسید/مبلغ، نامه‌های اداری، فاکتور مودیان و ابطال مصوبات (۱۰۰٪)</li>
+                </ul>
+              </details>
+            </div>
+            <div class="okr-ind">
+              <div class="okr-title-row">
+                <div class="okr-title">فردی (امیرمحمود کنگرلو): پشتیبانی فنی و رسیدگی به تیکت‌های عملیاتی و اپراتورها (Jira) — پاییز ۱۴۰۵</div>
+                <span class="pill pill-green">۱۰۰٪</span>
+              </div>
+              <div class="okr-meta">۲ KR &middot; <a href="https://synup.ir/okr/objectives/01a27b3d-5f8d-71cd-8803-14c41b5176a8" target="_blank">مشاهده &nearr;</a></div>
+              <details class="kr-list">
+                <summary>مشاهده نتایج کلیدی (۲ KR)</summary>
+                <ul>
+                  <li>رسیدگی و رفع بیش از ۱۰۰ تیکت پشتیبانی و عملیاتی در حوزه‌های تسویه بدهکاران، تنزیل، مغایرت‌های مالی، ثبت‌نام و مصوبات در جیرا (SD/SP) (۱۰۰٪)</li>
+                  <li>انجام درخواست‌های اصلاح مبلغ، سررسید، نامه‌های اداری، ابطال مصوبات و رفع خطاهای عملیاتی برات، فاکتور و امضا در جیرا (SD/SP) (۱۰۰٪)</li>
+                </ul>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p style="text-align:center;color:var(--muted);font-size:12px;">
+      Generated 2026-12-15 &middot; Core Squad (<span class="rtl">اسکواد هسته</span>) &middot; Sources: <code>git.tejaratshayan.com</code>, <code>icare.tejaratshayan.com</code>, <code>synup.ir/okr</code>
+    </p>
+  </main>
+
+  <script>
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+    function toggleAllKRs(openState) {
+      document.querySelectorAll('details.kr-list').forEach(d => { d.open = openState; });
+    }
+    function filterMembers(cat, btn) {
+      document.querySelectorAll('#member-filters .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.member-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+    function filterRepos(track, btn) {
+      document.querySelectorAll('#repo-filters .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#repo-table tbody tr').forEach(row => {
+        row.style.display = (track === 'all' || row.dataset.track === track) ? '' : 'none';
+      });
+    }
+    const tip = document.getElementById('tooltip');
+    document.querySelectorAll('[data-tip]').forEach(el => {
+      el.addEventListener('mouseenter', e => {
+        tip.textContent = el.getAttribute('data-tip');
+        tip.style.opacity = '1';
+      });
+      el.addEventListener('mousemove', e => {
+        tip.style.left = (e.clientX + 14) + 'px';
+        tip.style.top = (e.clientY + 14) + 'px';
+      });
+      el.addEventListener('mouseleave', () => { tip.style.opacity = '0'; });
+    });
+  </script>
+</body>
+</html>
